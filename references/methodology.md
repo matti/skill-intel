@@ -58,6 +58,17 @@ Hard targets trip anti-bot defenses. Expect and route around:
 - Record the friction in negative results so a reader knows a "not found" may be a block, not
   an absence, and what a logged-in pass would add.
 
+When the search UIs degrade, stop grinding the box and go API-first - structured endpoints stay
+open when search engines wall up:
+
+- Wayback CDX (web.archive.org/cdx), Google Patents XHR (patents.google.com/xhr/query), Socrata
+  open data (registry JSON), fccid.io, the iTunes Search API, TMview / EUIPO eSearch / WIPO
+  Global Brand and Design, and the UKRI GtR API all return JSON/XML and are rarely bot-flagged.
+- For consent-walled or Cloudflare-Turnstile outlets, the browser tool can pass the challenge
+  (tab+space through the interstitial, the clearance cookie then holds) where curl/WebFetch
+  return ERR_BLOCKED. Some outlets are hard WAF refusals (ERR_BLOCKED_BY_RESPONSE, no solvable
+  challenge) - record which, so a "not found" reads as a block, not an absence.
+
 ## Web versus on-site boundary
 
 Be explicit, per open question, about what is web-knowable and what only a site visit or a
@@ -69,6 +80,39 @@ person can settle. This is a deliverable. Typical on-site-only items:
 - Contractual IP/licence/reuse rights that no public filing spells out.
 
 Hand these to the people who will be in the room, phrased as sharp, specific questions.
+
+## Verify load-bearing claims yourself
+
+Assistants, sub-agents, and forks hallucinate confidently, and a fabricated line in a dossier is
+worse than a gap. Before any load-bearing claim goes in, re-verify it YOURSELF against the
+artifact - do not trust a relayed quote. Field failure modes:
+
+- An agent "described" registered-design figures in detail - but the register had disabled the
+  high-res images, so it was reading an error page and INVENTED the geometry. View the actual
+  image; if it will not load, say so, do not describe it.
+- Agents quoted a page footer and a spec phrase that could not be reproduced on the live page -
+  JS-rendered SPAs and A/B content differ from what an agent claims it saw.
+- An agent "refuted" a fact that a direct check confirmed was correct: it had queried the wrong
+  system and missed the record.
+
+So: VIEW the image, FETCH and GREP the page or transcript, open the register record, before it
+counts. Catching one fabricated figure pays for the minutes many times over. This applies to
+your own earlier notes too - re-open the source, do not quote from memory.
+
+## Closing out: completeness-critic, and not stopping too early
+
+- **Completeness-critic pass.** Near the end, run a dedicated pass that maps every EXPECTED
+  dimension of the target COVERED vs MISSING (for a vehicle: power distribution, harness
+  connectors, keyless/immobiliser, TPMS, cluster panel/glass, HVAC electronics, restraint ECU,
+  telematics, lighting driver, homologation electronics), then does API-first digging on the top
+  gaps. Whatever it still cannot fill because the fact is structurally undisclosed
+  (supplier-confidential, never filed) becomes the ON-SITE question list, not a reason to grind.
+- **Do not declare saturation prematurely.** Text search exhausting is not the record running
+  dry. Novel MODALITIES keep yielding: the newest video uploads (fresh caption mining of what an
+  earlier sweep missed), long-form podcasts, official IP figures, app-store listings,
+  challenge-gated specialist/trade press. Switch modality before concluding there is nothing
+  left - in the field, each new modality surfaced real, verified facts after "saturation" had
+  already been called.
 
 ## Ethical limit
 

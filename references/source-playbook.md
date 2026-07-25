@@ -71,6 +71,13 @@ For each angle: what it answers, the tool/database, an example, when to reach fo
 - Example: new model-name marks (filed, and separately "sold out" per the accounts) signalling
   the next two products; a house-mark filed across software/diagnostics classes; and zero
   utility patents on E-E/software - the whole portfolio mechanical.
+- Registered DESIGNS are the third IP register: EUIPO Registered Community Designs, national
+  design registries (UK IPO), and the WIPO Global Design Database (designdb.wipo.int) show the
+  physical FORMS a target protects - instrument cluster, dashboard, console, steering wheel -
+  with applicant, Locarno class, and a priority claim tying the EU record to its national one.
+  Caveat: the GDD may disable high-res figure images ("ongoing system abuse") - the record and
+  metadata still resolve even when the drawing does not, so never describe a drawing you could
+  not actually load.
 - When: for forward signals and to cross-check the capability map from the IP side.
 
 ## 6. Job-ad archaeology (live + archived)
@@ -121,6 +128,65 @@ For each angle: what it answers, the tool/database, an example, when to reach fo
   to the target and suspected suppliers.
 - When: as a paid, higher-effort angle when a supplier link resists every free source. Flag
   cost/access.
+
+## 11. Open-data type-approval / registry fingerprint
+
+- Answers: a model's full technical fingerprint - engine code, cylinders, displacement, gearbox
+  type and ratios, power at rpm, emissions, dimensions, kerb mass - and the brand behind a code,
+  with zero cooperation from the target. Distinct from angle 2: there you resolve a number to a
+  HOLDER; here the open data returns the whole spec record.
+- How: national vehicle open-data portals expose the type-approval and registered-vehicle
+  datasets as queryable JSON (e.g. the Dutch RDW Socrata SODA API: the TGK basis / merk /
+  aandrijving / versnelling / energiebron tables). Key every table on one approval number to
+  assemble the powertrain and dimensions; the registered-vehicle table spells the brand name in
+  full, upgrading a bare brand-code to a confirmed link.
+- Example: an EU whole-vehicle approval number resolving, across five linked open-data tables,
+  to engine code, twelve cylinders, ~4.0 l, a six-speed manual, EURO 6 and the exact body
+  dimensions - a complete powertrain fingerprint the maker never published in one place, and a
+  primary-state cross-check on a "no hybrid, manual only" claim.
+- When: for any type-approved vehicle in a jurisdiction with an open registry (NL/RDW is
+  richest). API-first, never bot-flagged.
+
+## 12. FCC "contained module" nested-ID pivot
+
+- Answers: an embedded sub-module and ITS vendor hiding inside a larger unit.
+- How: a grant's label or exhibits carry "Contains FCC ID: X" - the ID of an internal radio
+  module. Resolve X separately (fccid.io) to name the module and its maker; read its exhibits
+  for the band/standard (LTE, BT, Wi-Fi).
+- Example: an "automotive infotainment head unit" grant whose "Contains FCC ID" resolved to a
+  named cellular-modem vendor's LTE module - proving embedded cellular the spec sheet never
+  mentioned.
+- When: on any composite unit's FCC record. Cheap follow-on to angle 2: the outer grant names
+  the integrator, the contained ID names the module supplier.
+
+## 13. App-store listing as a vendor + target pair
+
+- Answers: the SOFTWARE vendor behind a companion app (owner app, tracker, diagnostics,
+  configurator), often naming the target and the supplier on one page.
+- How: query the iTunes Search API (`itunes.apple.com/search?term=<target>&entity=software`)
+  and Google Play. Read the developer/seller field, the bundle/package id, and the copy. A
+  factory app is frequently published by the SUPPLIER, not the target - the developer field
+  names the supplier while the title and package id carry the target.
+- Example: a factory vehicle-tracker app on the store published by a telematics supplier, its
+  package id ending in the target's name and its copy naming the model - one page giving
+  supplier, product, and link. A clean no-app result is also a finding (the diagnostics/owner
+  software is not a public store item).
+- When: whenever the target ships a phone app, tablet, or connected service. JSON API, never
+  bot-flagged.
+
+## 14. Supplier product-generation match
+
+- Answers: the full internal stack (SoC, OS, HMI framework, bus) of a unit whose supplier is
+  known, by matching a filed part/model number to the supplier's own published product line.
+- How: take a model/part number from a filing (an FCC model, a spec sheet) and find the
+  supplier's published product generation carrying the same designation; read its documented
+  platform. State the stack as INFERENCE keyed on the number match, held probable - the supplier
+  page rarely names the target.
+- Example: an FCC model number matching a supplier's Nth-generation controller, whose own pages
+  document the SoC + hypervisor + Android-Automotive + HMI-framework stack - giving the probable
+  in-vehicle compute platform behind an "analogue" cockpit.
+- When: after a supplier is confirmed but the internal architecture is undisclosed; the number
+  is the bridge.
 
 ## Combining angles
 
