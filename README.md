@@ -23,7 +23,7 @@ results count and no tag is ever raised downstream.
 
 Use them together on a big target, or use mi6 alone on a focused one.
 
-A third sibling, `agent-gutenberg`, is the PRESS: it typesets a finished dossier
+A third sibling, `skill-gutenberg`, is the PRESS: it typesets a finished dossier
 (markdown chapters + bibliography) into one printable HTML report with two-way
 hover citations. mi6 produces the verified content; gutenberg renders the
 deliverable.

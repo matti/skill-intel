@@ -55,7 +55,7 @@ Not a search summary. A dossier answers a decision-maker's real questions with p
    (confirmed / probable / speculative). Never raise a tag on your own authority. Keep the
    negative results - they carry as much signal as the positives.
 5. **Deliverable (optional).** When the dossier must ship as a polished report, render it
-   with the sibling `agent-gutenberg` skill: markdown chapters plus a bibliography built
+   with the sibling `skill-gutenberg` skill: markdown chapters plus a bibliography built
    from the dossier's claims, typeset into one printable HTML file with two-way hover
    citations.
 
