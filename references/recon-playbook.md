@@ -48,6 +48,11 @@ For each angle: what it answers, the tool/database, an example, when to reach fo
   change of control 12 days earlier; a related-party note naming a sister company, the exact
   purchase figure, and that the arrangement had ended.
 - When: for any corporate target. The notes, not the headline numbers, hold the intelligence.
+- Scanned filings are still readable: registry copies are often image-only, and older or
+  small-company filings routinely have no text layer at all. Read the pages as images with
+  `Read` (`pages: "1-8"`) and take the figures off the page. Never downgrade to another year's
+  comparison column or to a transcript while the original sits there unopened, and never write
+  that a filing "could not be extracted" before trying it.
 
 ## 4. Grant and collaboration databases
 

@@ -47,6 +47,8 @@ Access date: <YYYY-MM-DD>  |  Compiled from open sources  |  Confidence tags: co
 
 ## 8. Conflicts
 - id | claim | side A (source) | side B (source) | lean | how to resolve (primary doc / on-site).
+- Both sides are SOURCES. Two collection runs disagreeing is not a conflict, it is unfinished
+  verification: settle it before writing and leave no trace of it here.
 
 ## Sources
 - Numbered deep URLs, one-line descriptions, access date. No bare domain roots.
